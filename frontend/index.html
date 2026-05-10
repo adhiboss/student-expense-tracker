@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Expense Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container login-active" id="app-container">
+        
+        <!-- Login View -->
+        <div id="login-view" class="view active">
+            <!-- Colorful blurred background -->
+            <div class="login-bg-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+
+            <div class="login-container-split">
+                <!-- Left Pane: Form -->
+                <div class="login-left">
+                    <div class="login-logo">
+                        <i class="fas fa-bars-staggered"></i> <!-- Matching the logo icon in reference -->
+                    </div>
+                    <div class="login-header-new">
+                        <h2>Welcome back</h2>
+                        <p>Please Enter your Account details</p>
+                    </div>
+                    <form id="login-form" class="premium-form">
+                        <div class="form-group premium-group">
+                            <label for="username">Email</label>
+                            <input type="text" id="username" placeholder="johndoe@gmail.com" required>
+                        </div>
+                        <div class="form-group premium-group">
+                            <label for="password">Password</label>
+                            <input type="password" id="password" placeholder="••••••••" required>
+                        </div>
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox"> Keep me logged in
+                            </label>
+                            <a href="#" class="forgot-link">Forgot Password</a>
+                        </div>
+                        <button type="submit" class="btn btn-sign-in">Sign in</button>
+                        <div class="social-login">
+                            <button type="button" class="social-btn"><i class="fab fa-google"></i></button>
+                            <button type="button" class="social-btn"><i class="fab fa-github"></i></button>
+                            <button type="button" class="social-btn"><i class="fab fa-facebook-f"></i></button>
+                        </div>
+                        <div id="login-error" class="error-msg"></div>
+                    </form>
+                </div>
+
+                <!-- Right Pane: Info/Testimonial -->
+                <div class="login-right">
+                    <div class="testimonial-content">
+                        <h2>What our<br>Students Said.</h2>
+                        <p class="quote">"Tracking and managing your daily expenses is now easier than ever. Just log your daily spends and analyze if you need to."</p>
+                        
+                        <div class="author-info">
+                            <strong>Alex Johnson</strong>
+                            <span>Computer Science Student</span>
+                        </div>
+                        
+                        <div class="testimonial-nav">
+                            <button type="button" class="nav-btn nav-prev"><i class="fas fa-arrow-left"></i></button>
+                            <button type="button" class="nav-btn nav-next"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                        
+                        <!-- Starburst CSS Graphic -->
+                        <div class="burst-graphic">
+                            <div class="burst-line line-1"></div>
+                            <div class="burst-line line-2"></div>
+                            <div class="burst-line line-3"></div>
+                            <div class="burst-line line-4"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Floating Card -->
+                    <div class="floating-card">
+                        <h4>Get your finances right and start saving now</h4>
+                        <p>Be among the first students to experience the easiest way to start managing a budget.</p>
+                        <div class="avatar-group">
+                            <img src="https://i.pravatar.cc/100?img=1" class="avatar" alt="User">
+                            <img src="https://i.pravatar.cc/100?img=2" class="avatar" alt="User">
+                            <img src="https://i.pravatar.cc/100?img=3" class="avatar" alt="User">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <header class="dashboard-header">
+                <div class="balance-container">
+                    <h3>Balance</h3>
+                    <h1 id="total-balance">₹0.00</h1>
+                </div>
+                <button id="btn-toggle-view" class="icon-btn" title="Toggle Desktop View">
+                    <i class="fas fa-desktop"></i>
+                </button>
+            </header>
+
+            <section class="summary-card">
+                <div class="summary-header">
+                    <h4 id="current-month">This Month</h4>
+                </div>
+                <div class="summary-stats">
+                    <div class="stat">
+                        <span class="stat-label">Expense</span>
+                        <span class="stat-value expense" id="total-expense">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Income</span>
+                        <span class="stat-value income" id="total-income">0</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="expenses-section">
+                <div class="section-header">
+                    <h3>Recent Transactions</h3>
+                </div>
+                <div id="expense-list" class="expense-list">
+                    <!-- Expenses will be dynamically loaded here -->
+                    <div class="loading-state">Loading expenses...</div>
+                </div>
+            </section>
+
+            <!-- Floating Action Button -->
+            <button id="fab-add" class="fab">
+                <i class="fas fa-plus"></i>
+            </button>
+        </div>
+
+        <!-- Add Expense View -->
+        <div id="add-expense-view" class="view">
+            <header class="add-expense-header">
+                <button id="btn-back" class="icon-btn"><i class="fas fa-arrow-left"></i></button>
+                <h2>Add New Transaction</h2>
+                <div class="spacer"></div>
+            </header>
+
+            <form id="add-expense-form" class="expense-form">
+                <div class="form-group type-toggle">
+                    <input type="radio" id="type-expense" name="type" value="expense" checked>
+                    <label for="type-expense" class="toggle-btn">Expense</label>
+                    <input type="radio" id="type-income" name="type" value="income">
+                    <label for="type-income" class="toggle-btn">Income</label>
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="Food">Food</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Education">Education</option>
+                        <option value="Bill & Utility">Bill & Utility</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title / Description</label>
+                    <input type="text" id="title" placeholder="e.g. Coffee, Textbooks..." required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Total Amount (₹)</label>
+                    <input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" required>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="btn-cancel" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
