@@ -9,7 +9,80 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="app-container login-active" id="app-container">
+    <!-- Landing Page -->
+    <div id="landing-page" class="landing-page active">
+        <nav class="landing-nav">
+            <div class="nav-logo">
+                <i class="fas fa-wallet"></i> Tracker
+            </div>
+            <div class="nav-links">
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#" id="nav-login" class="nav-login">Log in</a>
+                <a href="#" id="nav-get-started" class="btn-get-started">Get started</a>
+            </div>
+        </nav>
+        
+        <main class="landing-main">
+            <div class="hero-section">
+                <div class="hero-text">
+                    <span class="badge">New Release</span>
+                    <h1>Track everything.<br>Protect your budget.</h1>
+                    <p>Find, organize, and protect your finances with Student Expense Tracker. Now with advanced tracking capabilities for an easier student life.</p>
+                    <div class="hero-actions">
+                        <button id="hero-get-started" class="btn-primary-landing">Get started <i class="fas fa-arrow-right"></i></button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Dashboard Mockup Image -->
+                    <div class="mockup-window">
+                        <div class="mockup-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                        </div>
+                        <div class="mockup-body">
+                            <h3>Total Balance</h3>
+                            <h1>₹4,500.00</h1>
+                            <div class="mockup-stats">
+                                <div class="m-stat"><span class="green-text">+₹5,000</span> Income</div>
+                                <div class="m-stat"><span class="red-text">-₹500</span> Expenses</div>
+                            </div>
+                            <div class="mockup-list">
+                                <div class="m-item"></div>
+                                <div class="m-item"></div>
+                                <div class="m-item"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="about" class="about-section">
+                <h2>About this application</h2>
+                <p class="about-desc">The Student Expense Tracker is designed specifically for students to manage their daily expenses, track their income, and stay on top of their monthly budget. With an intuitive and premium interface, it makes financial management straightforward and stress-free.</p>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-chart-pie"></i>
+                        <h4>Visual Analytics</h4>
+                        <p>See exactly where your money goes with intuitive summaries.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-mobile-alt"></i>
+                        <h4>Responsive Design</h4>
+                        <p>Access your budget on desktop or mobile seamlessly.</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h4>Secure Data</h4>
+                        <p>Your financial data is protected and stored securely.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="app-container login-active" id="app-container" style="display: none;">
         
         <!-- Login View -->
         <div id="login-view" class="view active">

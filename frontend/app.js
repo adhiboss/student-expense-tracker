@@ -19,6 +19,12 @@ const totalBalanceEl = document.getElementById('total-balance');
 const totalExpenseEl = document.getElementById('total-expense');
 const totalIncomeEl = document.getElementById('total-income');
 
+// Landing Page Elements
+const landingPage = document.getElementById('landing-page');
+const navLoginBtn = document.getElementById('nav-login');
+const navGetStartedBtn = document.getElementById('nav-get-started');
+const heroGetStartedBtn = document.getElementById('hero-get-started');
+
 // State
 let expenses = [];
 let currentUser = null;
@@ -39,6 +45,21 @@ btnToggleView.addEventListener('click', () => {
     const isDesktop = appContainer.classList.contains('desktop-mode');
     btnToggleView.innerHTML = isDesktop ? '<i class="fas fa-mobile-alt"></i>' : '<i class="fas fa-desktop"></i>';
 });
+
+// --- Landing Page Logic ---
+const showApp = (e) => {
+    if (e) e.preventDefault();
+    landingPage.classList.remove('active');
+    appContainer.style.display = 'flex'; // Or whatever its default display is (it becomes flex via .app-container)
+    setTimeout(() => {
+        appContainer.classList.add('login-active');
+        loginView.classList.add('active');
+    }, 50);
+};
+
+navLoginBtn.addEventListener('click', showApp);
+navGetStartedBtn.addEventListener('click', showApp);
+heroGetStartedBtn.addEventListener('click', showApp);
 
 // --- Login Logic ---
 loginForm.addEventListener('submit', async (e) => {
